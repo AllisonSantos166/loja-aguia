@@ -1,19 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://centeraguia.com.br/</loc>
     <lastmod>2026-11-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://centeraguia.com.br/images/fachada-1200.jpg</image:loc>
+      <image:title>Fachada da Center Águia na Estrada da Cumbica, 11B</image:title>
+      <image:caption>Loja de materiais de construção e acabamento no Jd. Aracati, São Paulo</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://centeraguia.com.br/images/og-cover.jpg</image:loc>
+      <image:title>Center Águia — materiais de construção e acabamento</image:title>
+    </image:image>
   </url>
   <url>
-    <loc>https://centeraguia.com.br/privacidade.html</loc>
+    <loc>https://centeraguia.com.br/privacidade</loc>
     <lastmod>2026-11-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://centeraguia.com.br/termos.html</loc>
+    <loc>https://centeraguia.com.br/termos</loc>
     <lastmod>2026-11-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>

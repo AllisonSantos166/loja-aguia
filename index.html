@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#e8e6e1">
 <title>Center Águia — Materiais de Construção e Acabamento | Jd. Aracati, SP</title>
 <link rel="canonical" href="https://centeraguia.com.br/">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Center Águia">
 <meta property="og:locale" content="pt_BR">
@@ -51,50 +51,149 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "HardwareStore",
-  "@id": "https://centeraguia.com.br/#loja",
-  "name": "Center Águia Materiais de Construção",
-  "alternateName": "Center Águia",
-  "description": "Loja de materiais de construção e acabamento no Jd. Aracati / Cidade Ipava, São Paulo: porcelanato, tintas, metais e louças, hidráulica, ferramentas, cimento, argamassa e materiais básicos de obra.",
-  "url": "https://centeraguia.com.br/",
-  "image": "https://centeraguia.com.br/images/og-cover.jpg",
-  "logo": "https://centeraguia.com.br/images/og-cover.jpg",
-  "telephone": "+55-11-5517-1250",
-  "email": "centeraguia1@gmail.com",
-  "taxID": "28.296.393/0001-41",
-  "foundingDate": "2018-09",
-  "currenciesAccepted": "BRL",
-  "paymentAccepted": "Cartão de crédito, Cartão de débito, Pix, Dinheiro",
-  "priceRange": "$$",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Estrada da Cumbica, 3972",
-    "addressLocality": "São Paulo",
-    "addressRegion": "SP",
-    "postalCode": "04947-000",
-    "addressCountry": "BR"
-  },
-  "openingHoursSpecification": [
+  "@graph": [
     {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      "opens": "08:00",
-      "closes": "18:00"
+      "@type": ["HardwareStore", "LocalBusiness"],
+      "@id": "https://centeraguia.com.br/#loja",
+      "name": "Center Águia Materiais de Construção",
+      "alternateName": "Center Águia",
+      "description": "Loja de materiais de construção e acabamento no Jd. Aracati / Cidade Ipava, São Paulo: porcelanato, tintas, metais e louças, hidráulica, ferramentas, cimento, argamassa e materiais básicos de obra.",
+      "url": "https://centeraguia.com.br/",
+      "image": [
+        "https://centeraguia.com.br/images/fachada-1200.jpg",
+        "https://centeraguia.com.br/images/og-cover.jpg"
+      ],
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://centeraguia.com.br/images/apple-touch-icon.png",
+        "width": 180,
+        "height": 180
+      },
+      "telephone": "+55-11-5517-1250",
+      "email": "centeraguia1@gmail.com",
+      "taxID": "28.296.393/0001-41",
+      "foundingDate": "2018-09",
+      "currenciesAccepted": "BRL",
+      "paymentAccepted": "Cartão de crédito, Cartão de débito, Pix, Dinheiro",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Estrada da Cumbica, 3972",
+        "addressLocality": "São Paulo",
+        "addressRegion": "SP",
+        "postalCode": "04947-000",
+        "addressCountry": "BR"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "08:00",
+          "closes": "18:00"
+        }
+      ],
+      "areaServed": [
+        { "@type": "Place", "name": "Jd. Aracati" },
+        { "@type": "Place", "name": "Vila Gilda" },
+        { "@type": "Place", "name": "Cidade Ipava" },
+        { "@type": "Place", "name": "Parque do Lago" },
+        { "@type": "Place", "name": "Cerejeira" },
+        { "@type": "Place", "name": "Itapecerica" },
+        { "@type": "Place", "name": "Alto do Riviera" }
+      ],
+      "hasMap": "https://maps.app.goo.gl/siQDWrfdSDs9qP8w6",
+      "sameAs": [
+        "https://www.instagram.com/centeraguia1",
+        "https://maps.app.goo.gl/siQDWrfdSDs9qP8w6"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://centeraguia.com.br/#site",
+      "url": "https://centeraguia.com.br/",
+      "name": "Center Águia",
+      "inLanguage": "pt-BR",
+      "publisher": { "@id": "https://centeraguia.com.br/#loja" }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://centeraguia.com.br/#entrega",
+      "name": "Entrega de materiais de construção na obra",
+      "serviceType": "Entrega de materiais de construção",
+      "description": "Entrega em São Paulo e regiões próximas com frota própria e parceiros, incluindo Jd. Aracati, Vila Gilda, Cidade Ipava, Parque do Lago, Cerejeira, Itapecerica e Alto do Riviera.",
+      "provider": { "@id": "https://centeraguia.com.br/#loja" },
+      "areaServed": { "@type": "City", "name": "São Paulo" }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://centeraguia.com.br/#orcamento",
+      "name": "Orçamento de materiais de construção e acabamento",
+      "serviceType": "Orçamento e orientação técnica de materiais de construção",
+      "description": "Atendimento direto pelo WhatsApp, telefone ou balcão para montar a lista de materiais, calcular quantidade e fechar o pedido com nota fiscal.",
+      "provider": { "@id": "https://centeraguia.com.br/#loja" },
+      "areaServed": { "@type": "City", "name": "São Paulo" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://centeraguia.com.br/#duvidas",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Vocês entregam na obra?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. Entregamos em São Paulo e regiões próximas com frota própria e parceiros: Jd. Aracati, Vila Gilda, Cidade Ipava, Parque do Lago, Cerejeira, Itapecerica e Alto do Riviera. Compras menores entram em rotas já organizadas, o que mantém o frete baixo; entregas muito distantes podem ter uma taxa acordada antes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quais são as formas de pagamento?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Aceitamos cartão de crédito, cartão de débito, Pix e dinheiro. Pagando em débito, Pix ou dinheiro você tem 5% de desconto. Não trabalhamos com boleto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Preciso me cadastrar para comprar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. O atendimento é direto: você manda a lista pelo WhatsApp, liga para (11) 5517-1250 ou vai até a loja na Estrada da Cumbica, 11B. Emitimos nota fiscal em todas as vendas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Vocês vendem para pessoa física e para profissional?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim, atendemos tanto quem está reformando a casa quanto pedreiros, eletricistas, pintores e construtoras. Para obras maiores, a equipe ajuda a programar as entregas por etapa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como pedir um orçamento?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mande a lista de materiais, a metragem do ambiente ou uma foto do espaço pelo WhatsApp +55 11 94784-2033. Se preferir, use o formulário do site ou as calculadoras de piso, tinta e argamassa para chegar com a quantidade estimada."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual é o horário de funcionamento?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De segunda a sábado, das 8h às 18h, sem fechar para almoço. Domingo e feriados a loja fica fechada; avisos de férias coletivas e feriados aparecem no site."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://centeraguia.com.br/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://centeraguia.com.br/" }
+      ]
     }
-  ],
-  "areaServed": [
-    { "@type": "Place", "name": "Jd. Aracati" },
-    { "@type": "Place", "name": "Vila Gilda" },
-    { "@type": "Place", "name": "Cidade Ipava" },
-    { "@type": "Place", "name": "Parque do Lago" },
-    { "@type": "Place", "name": "Cerejeira" },
-    { "@type": "Place", "name": "Itapecerica" },
-    { "@type": "Place", "name": "Alto do Riviera" }
-  ],
-  "hasMap": "https://maps.app.goo.gl/siQDWrfdSDs9qP8w6",
-  "sameAs": [
-    "https://www.instagram.com/centeraguia1",
-    "https://maps.app.goo.gl/siQDWrfdSDs9qP8w6"
   ]
 }
 </script>
@@ -190,7 +289,8 @@
     <a href="#localizacao"><span>06</span> Localização</a>
     <a href="#ferramentas"><span>07</span> Ferramentas</a>
     <a href="#diferenciais"><span>08</span> Diferenciais</a>
-    <a href="#contato"><span>09</span> Contato</a>
+    <a href="#duvidas"><span>09</span> Dúvidas</a>
+    <a href="#contato"><span>10</span> Contato</a>
   </nav>
   <div class="mmenu-foot">
     <a href="https://wa.me/5511947842033" target="_blank" rel="noopener">WhatsApp · +55 11 94784-2033</a>
@@ -202,9 +302,15 @@
 <header class="site-header" id="siteHeader">
   <div class="header-inner">
     <a href="#hero" class="logo" aria-label="Center Águia — início">
-      <img class="logo-mark" src="images/marca-aguia.png" alt="" width="358" height="209" decoding="async">
+      <picture class="logo-pic">
+        <source type="image/webp" srcset="images/marca-aguia.webp">
+        <img class="logo-mark" src="images/marca-aguia.png" alt="" width="358" height="209" decoding="async">
+      </picture>
       <span class="logo-txt">
-        <img class="logo-word" src="images/logo-palavra-escuro.png" alt="Center Águia" width="533" height="72" decoding="async">
+        <picture class="logo-pic">
+          <source type="image/webp" srcset="images/logo-palavra-escuro.webp">
+          <img class="logo-word" src="images/logo-palavra-escuro.png" alt="Center Águia" width="533" height="72" decoding="async">
+        </picture>
         <small>Materiais de construção</small>
       </span>
     </a>
@@ -875,12 +981,82 @@
   </div>
 </section>
 
+<!-- ============ DÚVIDAS FREQUENTES ============ -->
+<section class="faq" id="duvidas">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow-row">
+        <span class="idx">/ 09</span>
+        <span class="hairline"></span>
+        <span class="lbl">Dúvidas frequentes</span>
+      </div>
+      <div class="section-head-grid">
+        <h2 class="display display--md">O que perguntam<br><span class="dim">no balcão</span></h2>
+        <div class="section-head-side">
+          <p>As respostas que mais saem no atendimento. Se a sua dúvida não estiver aqui, mande no WhatsApp — respondemos dentro do horário comercial.</p>
+          <a class="btn btn--ghost" href="https://wa.me/5511947842033" data-wa="uma dúvida sobre materiais e entrega">Tirar uma dúvida</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>
+          <span>Vocês entregam na obra?</span>
+          <i class="faq-plus" aria-hidden="true"></i>
+        </summary>
+        <p>Sim. Entregamos em São Paulo e regiões próximas com frota própria e parceiros: Jd. Aracati, Vila Gilda, Cidade Ipava, Parque do Lago, Cerejeira, Itapecerica e Alto do Riviera. Compras menores entram em rotas já organizadas, o que mantém o frete baixo; entregas muito distantes podem ter uma taxa acordada antes.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span>Quais são as formas de pagamento?</span>
+          <i class="faq-plus" aria-hidden="true"></i>
+        </summary>
+        <p>Aceitamos cartão de crédito, cartão de débito, Pix e dinheiro. Pagando em débito, Pix ou dinheiro você tem 5% de desconto. Não trabalhamos com boleto.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span>Preciso me cadastrar para comprar?</span>
+          <i class="faq-plus" aria-hidden="true"></i>
+        </summary>
+        <p>Não. O atendimento é direto: você manda a lista pelo WhatsApp, liga para (11) 5517-1250 ou vai até a loja na Estrada da Cumbica, 11B. Emitimos nota fiscal em todas as vendas.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span>Vocês vendem para pessoa física e para profissional?</span>
+          <i class="faq-plus" aria-hidden="true"></i>
+        </summary>
+        <p>Sim, atendemos tanto quem está reformando a casa quanto pedreiros, eletricistas, pintores e construtoras. Para obras maiores, a equipe ajuda a programar as entregas por etapa.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span>Como pedir um orçamento?</span>
+          <i class="faq-plus" aria-hidden="true"></i>
+        </summary>
+        <p>Mande a lista de materiais, a metragem do ambiente ou uma foto do espaço pelo WhatsApp +55 11 94784-2033. Se preferir, use o formulário do site ou as calculadoras de piso, tinta e argamassa para chegar com a quantidade estimada.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span>Qual é o horário de funcionamento?</span>
+          <i class="faq-plus" aria-hidden="true"></i>
+        </summary>
+        <p>De segunda a sábado, das 8h às 18h, sem fechar para almoço. Domingo e feriados a loja fica fechada; avisos de férias coletivas e feriados aparecem no site.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
 <!-- ============ CONTATO ============ -->
 <section class="contact" id="contato">
   <div class="wrap contact-grid">
     <div class="contact-copy">
       <div class="eyebrow-row eyebrow-row--dark">
-        <span class="idx">/ 09</span>
+        <span class="idx">/ 10</span>
         <span class="hairline"></span>
         <span class="lbl">Contato</span>
       </div>
@@ -931,7 +1107,7 @@
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
       </button>
       <p class="form-status" id="formStatus" role="status" hidden></p>
-      <p class="form-note">Ao enviar, abrimos o WhatsApp com sua mensagem pronta. Usamos seus dados apenas para este atendimento — <a href="privacidade.html">política de privacidade</a>.</p>
+      <p class="form-note">Ao enviar, abrimos o WhatsApp com sua mensagem pronta. Usamos seus dados apenas para este atendimento — <a href="/privacidade">política de privacidade</a>.</p>
       <noscript>
         <p class="form-note">Se o formulário não funcionar, fale direto:
           <a href="https://wa.me/5511947842033" target="_blank" rel="noopener">WhatsApp +55 11 94784-2033</a> ·
@@ -977,6 +1153,7 @@
           <a href="#marcas">Marcas</a>
           <a href="#entregas">Entregas</a>
           <a href="#ferramentas">Ferramentas</a>
+          <a href="#duvidas">Dúvidas</a>
         </div>
         <div>
           <p class="mono">Contato</p>
@@ -987,8 +1164,12 @@
         </div>
         <div>
           <p class="mono">Onde estamos</p>
-          <p class="footer-addr">Estrada da Cumbica, 11B<br>Jd. Aracati / Cidade Ipava<br>São Paulo — SP<br>CEP 04947-000</p>
-          <p class="footer-hours">Seg a sáb · 8h às 18h</p>
+          <address class="footer-addr">
+            <strong>Center Águia Materiais de Construção</strong><br>
+            Estrada da Cumbica, 11B<br>Jd. Aracati / Cidade Ipava<br>São Paulo — SP · CEP 04947-000<br>
+            <a href="tel:+551155171250">(11) 5517-1250</a>
+          </address>
+          <p class="footer-hours">Seg a sáb · 8h às 18h<br><span class="footer-nap-note">No Google Maps: Estrada da Cumbica, 3972</span></p>
         </div>
       </div>
     </div>
@@ -996,8 +1177,8 @@
     <div class="footer-bottom">
       <p>© <span id="year">2026</span> Center Águia · CNPJ 28.296.393/0001-41</p>
       <p class="footer-legal">
-        <a href="privacidade.html">Privacidade</a>
-        <a href="termos.html">Termos</a>
+        <a href="/privacidade">Privacidade</a>
+        <a href="/termos">Termos</a>
         <button type="button" class="link-btn" data-cookie-settings>Cookies</button>
       </p>
       <p class="mono">Materiais de construção &amp; acabamento — São Paulo, SP</p>

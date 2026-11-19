@@ -6,3 +6,6 @@
 # originais e capturas de trabalho (não fazem parte do site)
 _entrada/
 artifacts/
+
+# pacote de publicação gerado
+/dist/

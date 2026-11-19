@@ -15,7 +15,7 @@
 </script>
 <title>Política de Privacidade | Center Águia</title>
 <meta name="description" content="Como a Center Águia trata os dados pessoais enviados pelo site e pelo WhatsApp, quais cookies usa e como exercer seus direitos previstos na LGPD.">
-<link rel="canonical" href="https://centeraguia.com.br/privacidade.html">
+<link rel="canonical" href="https://centeraguia.com.br/privacidade">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#111214">
 
@@ -24,7 +24,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Política de Privacidade | Center Águia">
 <meta property="og:description" content="Como tratamos os dados enviados pelo site e pelo WhatsApp e como exercer seus direitos previstos na LGPD.">
-<meta property="og:url" content="https://centeraguia.com.br/privacidade.html">
+<meta property="og:url" content="https://centeraguia.com.br/privacidade">
 <meta property="og:image" content="https://centeraguia.com.br/images/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -42,6 +42,37 @@
 <link rel="preload" href="fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://centeraguia.com.br/privacidade#pagina",
+      "url": "https://centeraguia.com.br/privacidade",
+      "name": "Política de Privacidade | Center Águia",
+      "description": "Como a Center Águia trata os dados pessoais enviados pelo site e pelo WhatsApp, quais cookies usa e como exercer seus direitos previstos na LGPD.",
+      "inLanguage": "pt-BR",
+      "isPartOf": { "@type": "WebSite", "@id": "https://centeraguia.com.br/#site", "url": "https://centeraguia.com.br/", "name": "Center Águia" },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://centeraguia.com.br/#loja",
+        "name": "Center Águia Materiais de Construção",
+        "url": "https://centeraguia.com.br/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://centeraguia.com.br/privacidade#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://centeraguia.com.br/" },
+        { "@type": "ListItem", "position": 2, "name": "Política de Privacidade", "item": "https://centeraguia.com.br/privacidade" }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body class="page-legal">
 
@@ -49,14 +80,20 @@
 
 <header class="legal-head">
   <div class="wrap legal-head-inner">
-    <a href="index.html" class="logo" aria-label="Center Águia — página inicial">
-      <img class="logo-mark" src="images/marca-aguia.png" alt="" width="358" height="209" decoding="async">
+    <a href="/" class="logo" aria-label="Center Águia — página inicial">
+      <picture class="logo-pic">
+        <source type="image/webp" srcset="images/marca-aguia.webp">
+        <img class="logo-mark" src="images/marca-aguia.png" alt="" width="358" height="209" decoding="async">
+      </picture>
       <span class="logo-txt">
-        <img class="logo-word" src="images/logo-palavra-escuro.png" alt="Center Águia" width="533" height="72" decoding="async">
+        <picture class="logo-pic">
+          <source type="image/webp" srcset="images/logo-palavra-escuro.webp">
+          <img class="logo-word" src="images/logo-palavra-escuro.png" alt="Center Águia" width="533" height="72" decoding="async">
+        </picture>
         <small>Materiais de construção</small>
       </span>
     </a>
-    <a class="legal-back" href="index.html">
+    <a class="legal-back" href="/">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
       Voltar ao site
     </a>
@@ -66,13 +103,13 @@
 <main id="conteudo" class="legal">
   <div class="wrap legal-wrap">
     <div class="eyebrow-row">
-      <span class="idx">/ 10</span>
+      <span class="idx">/ 11</span>
       <span class="hairline"></span>
       <span class="lbl">Documento legal</span>
     </div>
 
     <h1 class="display display--md">Política de<br><span class="dim">privacidade</span></h1>
-    <p class="legal-meta mono">Última atualização · 19 de novembro de 2026 · Lei nº 13.709/2018 (LGPD)</p>
+    <p class="legal-meta mono">Última atualização · <time datetime="2026-11-19">19 de novembro de 2026</time> · Lei nº 13.709/2018 (LGPD)</p>
 
     <nav class="legal-toc" aria-label="Nesta página">
       <p class="mono">Nesta página</p>
@@ -254,9 +291,10 @@
 <footer class="legal-foot">
   <div class="wrap legal-foot-inner">
     <p>© <span id="year">2026</span> Center Águia · CNPJ 28.296.393/0001-41</p>
+    <address class="legal-nap">Estrada da Cumbica, 11B · Jd. Aracati / Cidade Ipava · São Paulo — SP · CEP 04947-000 · (11) 5517-1250</address>
     <nav aria-label="Links legais">
-      <a href="index.html">Início</a>
-      <a href="termos.html">Termos e condições</a>
+      <a href="/">Início</a>
+      <a href="/termos">Termos e condições</a>
       <button type="button" class="link-btn" data-cookie-settings>Cookies</button>
     </nav>
   </div>
