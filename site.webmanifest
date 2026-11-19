@@ -1,0 +1,16 @@
+{
+  "name": "Center Águia Materiais de Construção",
+  "short_name": "Center Águia",
+  "description": "Materiais de construção e acabamento no Jd. Aracati / Cidade Ipava, São Paulo.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#e8e6e1",
+  "theme_color": "#111214",
+  "icons": [
+    { "src": "images/favicon-32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "images/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "images/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}

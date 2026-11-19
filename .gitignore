@@ -1,1 +1,8 @@
 /freebuff-sites-build/
+
+.env
+.env.*
+
+# originais e capturas de trabalho (não fazem parte do site)
+_entrada/
+artifacts/

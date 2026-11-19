@@ -4,7 +4,17 @@
 <meta charset="UTF-8">
 <script>document.documentElement.className += " js";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Loja de materiais de construção e acabamento no Jd. Aracati / Cidade Ipava, São Paulo. Porcelanato, tintas, metais, hidráulica, ferramentas e básicos de obra. Entrega na obra e orçamento pelo WhatsApp — desde 2018.">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+<script>
+/* HTTPS forçado: qualquer acesso por http:// (fora de localhost) vai para https:// */
+(function () {
+  var h = location.hostname;
+  if (location.protocol === "http:" && h !== "localhost" && h !== "127.0.0.1" && !/\.local$/.test(h)) {
+    location.replace("https://" + location.host + location.pathname + location.search + location.hash);
+  }
+})();
+</script>
+<meta name="description" content="Materiais de construção e acabamento no Jd. Aracati / Cidade Ipava, SP: porcelanato, tintas, metais, hidráulica e básicos de obra. Orçamento no WhatsApp.">
 <meta name="keywords" content="Center Águia, material de construção, materiais de acabamento, loja de material de construção, São Paulo, Jd. Aracati, Cidade Ipava, porcelanato, tintas, metais, hidráulica, cimento, argamassa">
 <meta name="theme-color" content="#e8e6e1">
 <title>Center Águia — Materiais de Construção e Acabamento | Jd. Aracati, SP</title>
@@ -17,6 +27,7 @@
 <meta property="og:description" content="Porcelanato, tintas, metais, hidráulica, ferramentas e básicos de obra no Jd. Aracati / Cidade Ipava. Entrega na obra e orçamento pelo WhatsApp.">
 <meta property="og:url" content="https://centeraguia.com.br/">
 <meta property="og:image" content="https://centeraguia.com.br/images/og-cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Center Águia — materiais de construção e acabamento">
@@ -26,8 +37,14 @@
 <meta name="twitter:image" content="https://centeraguia.com.br/images/og-cover.jpg">
 <meta name="geo.region" content="BR-SP">
 <meta name="geo.placename" content="São Paulo">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111214'/%3E%3Cpath d='M3 26L16 5l13 21h-7.8L16 17.5 10.8 26z' fill='%23e94b22'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/intertight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" href="images/fachada-760.webp" imagesrcset="images/fachada-600.webp 600w, images/fachada-760.webp 760w, images/fachada-1200.webp 1200w" imagesizes="(max-width: 900px) 100vw, 46vw">
+<link rel="dns-prefetch" href="https://wa.me">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
 
@@ -185,10 +202,11 @@
 <header class="site-header" id="siteHeader">
   <div class="header-inner">
     <a href="#hero" class="logo" aria-label="Center Águia — início">
-      <svg viewBox="0 0 32 32" class="logo-mark" aria-hidden="true">
-        <path d="M2 27L16 3l14 24h-8.4L16 16.6 10.4 27z" fill="currentColor"/>
-      </svg>
-      <span class="logo-txt">Center Águia<small>Materiais de construção</small></span>
+      <img class="logo-mark" src="images/marca-aguia.png" alt="" width="358" height="209" decoding="async">
+      <span class="logo-txt">
+        <img class="logo-word" src="images/logo-palavra-escuro.png" alt="Center Águia" width="533" height="72" decoding="async">
+        <small>Materiais de construção</small>
+      </span>
     </a>
 
     <nav class="nav" aria-label="Navegação principal">
@@ -250,62 +268,12 @@
     </div>
 
     <div class="hero-media">
-      <svg class="hero-art" viewBox="0 0 760 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="760" height="900" fill="#121316"/>
-        <rect width="760" height="900" fill="url(#pDots)" opacity=".55"/>
+      <picture class="hero-pic">
+        <source type="image/webp" srcset="images/fachada-600.webp 600w, images/fachada-760.webp 760w, images/fachada-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 46vw">
+        <img class="hero-photo" src="images/fachada-760.jpg" srcset="images/fachada-600.jpg 600w, images/fachada-760.jpg 760w, images/fachada-1200.jpg 1200w" sizes="(max-width: 900px) 100vw, 46vw" width="1268" height="1485" alt="Fachada da Center Águia na Estrada da Cumbica: prédio escuro com placa iluminada, paletes de porcelanato e latas de tinta na entrada" fetchpriority="high" decoding="async">
+      </picture>
 
-        <!-- cords behind -->
-        <g stroke="#c93d17" stroke-width="10" fill="none" stroke-linecap="round" opacity=".85">
-          <path d="M-40 170C150 260 250 380 340 470"/>
-          <path d="M810 690C650 610 520 520 420 450"/>
-        </g>
-        <g stroke="#e94b22" stroke-width="6" fill="none" stroke-linecap="round">
-          <path d="M-40 170C150 260 250 380 340 470"/>
-          <path d="M810 690C650 610 520 520 420 450"/>
-          <path d="M-30 760C160 700 300 610 380 540"/>
-        </g>
-
-        <!-- concrete block -->
-        <g>
-          <polygon points="380,150 690,275 380,420 90,300" fill="url(#fTop)"/>
-          <polygon points="90,300 380,420 380,700 90,580" fill="url(#fLeft)"/>
-          <polygon points="380,420 690,275 690,555 380,700" fill="url(#fRight)"/>
-          <g opacity=".55">
-            <polygon points="380,150 690,275 380,420 90,300" fill="url(#pNoise)"/>
-            <polygon points="90,300 380,420 380,700 90,580" fill="url(#pNoise)"/>
-            <polygon points="380,420 690,275 690,555 380,700" fill="url(#pNoise)"/>
-          </g>
-          <g fill="none" stroke="#0b0b0a" stroke-opacity=".45" stroke-width="1.5">
-            <polygon points="380,150 690,275 380,420 90,300"/>
-            <polygon points="90,300 380,420 380,700 90,580"/>
-            <polygon points="380,420 690,275 690,555 380,700"/>
-          </g>
-          <!-- incised text on face -->
-          <g fill="#0e0e0c" opacity=".38" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="2">
-            <text x="150" y="400">ACABAMENTO</text>
-            <text x="150" y="424">MATÉRIA</text>
-            <text x="150" y="448">FORMA</text>
-          </g>
-          <!-- orange strap crossing front face -->
-          <path d="M120 620C250 500 330 470 430 480" stroke="#e94b22" stroke-width="7" fill="none" stroke-linecap="round"/>
-        </g>
-
-        <!-- cord in front -->
-        <g stroke="#e94b22" stroke-width="6" fill="none" stroke-linecap="round">
-          <path d="M240 -20C270 200 300 330 380 430"/>
-        </g>
-
-        <!-- annotations -->
-        <g font-family="IBM Plex Mono, monospace" fill="#8b8c88" font-size="12" letter-spacing="2.5">
-          <text x="40" y="150">JD. ARACATI · SP</text>
-          <text x="620" y="70" text-anchor="end">FIG. 01</text>
-        </g>
-        <g stroke="#3a3b3e" stroke-width="1">
-          <path d="M40 172h70"/>
-        </g>
-      </svg>
-
-      <span class="ph-tag">Imagem real — fachada da loja</span>
+      <span class="ph-tag">Fachada · Estrada da Cumbica, 11B</span>
 
       <div class="hero-rail" aria-hidden="true">
         <span>Role para explorar</span>
@@ -937,25 +905,33 @@
       </div>
     </div>
 
-    <form class="cform" id="contactForm">
+    <form class="cform" id="contactForm" novalidate>
       <p class="mono form-title">Orçamento rápido</p>
       <div class="field">
         <label for="f-nome">Seu nome</label>
-        <input id="f-nome" name="nome" type="text" required autocomplete="name" placeholder="Nome completo">
+        <input id="f-nome" name="nome" type="text" required autocomplete="name" placeholder="Nome completo" aria-describedby="err-f-nome">
+        <p class="field-error" id="err-f-nome" hidden></p>
       </div>
       <div class="field">
         <label for="f-tel">WhatsApp</label>
-        <input id="f-tel" name="telefone" type="tel" required autocomplete="tel" placeholder="(11) 90000-0000">
+        <input id="f-tel" name="telefone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="(11) 90000-0000" maxlength="16" aria-describedby="err-f-tel">
+        <p class="field-error" id="err-f-tel" hidden></p>
       </div>
       <div class="field">
         <label for="f-msg">O que você precisa</label>
-        <textarea id="f-msg" name="mensagem" rows="3" required placeholder="Ex.: 40 m² de porcelanato 90x90 e argamassa"></textarea>
+        <textarea id="f-msg" name="mensagem" rows="3" required minlength="10" placeholder="Ex.: 40 m² de porcelanato 90x90 e argamassa" aria-describedby="err-f-msg"></textarea>
+        <p class="field-error" id="err-f-msg" hidden></p>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label for="f-site">Não preencha este campo</label>
+        <input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off">
       </div>
       <button class="btn btn--accent form-submit" type="submit">
         Enviar pelo WhatsApp
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
       </button>
-      <p class="form-note">Ao enviar, abrimos o WhatsApp com sua mensagem pronta.</p>
+      <p class="form-status" id="formStatus" role="status" hidden></p>
+      <p class="form-note">Ao enviar, abrimos o WhatsApp com sua mensagem pronta. Usamos seus dados apenas para este atendimento — <a href="privacidade.html">política de privacidade</a>.</p>
       <noscript>
         <p class="form-note">Se o formulário não funcionar, fale direto:
           <a href="https://wa.me/5511947842033" target="_blank" rel="noopener">WhatsApp +55 11 94784-2033</a> ·
@@ -963,6 +939,26 @@
         </p>
       </noscript>
     </form>
+  </div>
+</section>
+
+<!-- ============ CHAMADA FINAL ============ -->
+<section class="cta-band" aria-labelledby="ctaTitle">
+  <div class="wrap cta-band-inner">
+    <div class="cta-band-copy">
+      <p class="mono cta-kicker">Orçamento sem compromisso</p>
+      <h2 class="display display--sm" id="ctaTitle">Manda a lista.<br><span class="dim">A gente resolve o resto.</span></h2>
+    </div>
+    <div class="cta-band-side">
+      <p>Respondemos no WhatsApp dentro do horário comercial — seg a sáb, 8h às 18h. Se preferir, ligue: a gente anota o pedido com você.</p>
+      <div class="btn-row">
+        <a class="btn btn--ink" href="https://wa.me/5511947842033" data-wa="um orçamento de materiais" target="_blank" rel="noopener">
+          Pedir orçamento agora
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="tel:+551155171250">Ligar (11) 5517-1250</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -999,6 +995,11 @@
 
     <div class="footer-bottom">
       <p>© <span id="year">2026</span> Center Águia · CNPJ 28.296.393/0001-41</p>
+      <p class="footer-legal">
+        <a href="privacidade.html">Privacidade</a>
+        <a href="termos.html">Termos</a>
+        <button type="button" class="link-btn" data-cookie-settings>Cookies</button>
+      </p>
       <p class="mono">Materiais de construção &amp; acabamento — São Paulo, SP</p>
       <a href="#hero" class="to-top">Voltar ao topo
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>

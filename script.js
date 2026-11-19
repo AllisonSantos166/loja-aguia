@@ -7,30 +7,141 @@
   var WA = "https://wa.me/5511947842033";
 
   /* ============================================================
-     GOOGLE ANALYTICS 4
-     Crie a propriedade em analytics.google.com e cole o ID abaixo
-     (formato G-XXXXXXXXXX). Sem ID, nada é enviado.
+     GOOGLE ANALYTICS 4 + CONSENTIMENTO
+     Cole abaixo o ID da propriedade GA4 (formato G-XXXXXXXXXX).
+     O script só é baixado depois do aceite de cookies de análise.
+     Nenhuma chave secreta vive no front-end: o ID de medição é
+     público por natureza e não dá acesso à conta.
      ============================================================ */
   var GA4_ID = "";
 
+  var CONSENT_KEY = "ca:cookie-consent";
+  var consent = null;
+  try { consent = localStorage.getItem(CONSENT_KEY); } catch (err) { consent = null; }
+  if (consent !== "all" && consent !== "essential") consent = null;
+
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
 
-  if (GA4_ID) {
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: consent === "all" ? "granted" : "denied"
+  });
+
+  var gaLoaded = false;
+
+  function loadGA() {
+    if (gaLoaded || !GA4_ID) return;
+    gaLoaded = true;
     var ga = document.createElement("script");
     ga.async = true;
     ga.src = "https://www.googletagmanager.com/gtag/js?id=" + GA4_ID;
     document.head.appendChild(ga);
-    window.gtag = gtag;
     gtag("js", new Date());
-    gtag("config", GA4_ID);
+    gtag("config", GA4_ID, { anonymize_ip: true, cookie_flags: "SameSite=Lax;Secure" });
   }
+
+  if (consent === "all") loadGA();
 
   function track(name, params) {
     var data = params || {};
     window.dataLayer.push(Object.assign({ event: name }, data));
-    if (typeof window.gtag === "function") window.gtag("event", name, data);
+    if (gaLoaded) window.gtag("event", name, data);
   }
+
+  /* ============================================================
+     BANNER DE COOKIES
+     ============================================================ */
+  function buildCookieBanner() {
+    if (document.getElementById("cookieBanner")) return;
+
+    var banner = document.createElement("div");
+    banner.className = "cookie";
+    banner.id = "cookieBanner";
+    banner.setAttribute("role", "dialog");
+    banner.setAttribute("aria-labelledby", "cookieTitle");
+    banner.setAttribute("aria-describedby", "cookieDesc");
+    banner.hidden = true;
+    banner.innerHTML =
+      '<div class="cookie-inner">' +
+        '<div class="cookie-copy">' +
+          '<p class="mono" id="cookieTitle">Cookies</p>' +
+          '<p id="cookieDesc">Usamos apenas o essencial para o site funcionar e, com o seu aceite, ' +
+          'cookies de análise para entender o que é mais útil. Sem publicidade e sem venda de dados. ' +
+          '<a href="privacidade.html">Política de privacidade</a>.</p>' +
+        '</div>' +
+        '<div class="cookie-actions">' +
+          '<button type="button" class="btn btn--ink" data-consent="all">Aceitar todos</button>' +
+          '<button type="button" class="btn btn--ghost" data-consent="essential">Apenas essenciais</button>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(banner);
+  }
+
+  function showBanner() {
+    buildCookieBanner();
+    var banner = document.getElementById("cookieBanner");
+    if (!banner) return;
+    banner.hidden = false;
+    document.body.classList.add("has-cookie");
+    requestAnimationFrame(function () { banner.classList.add("is-visible"); });
+  }
+
+  function hideBanner() {
+    var banner = document.getElementById("cookieBanner");
+    document.body.classList.remove("has-cookie");
+    if (!banner) return;
+    banner.classList.remove("is-visible");
+    window.setTimeout(function () { banner.hidden = true; }, 450);
+  }
+
+  function clearGACookies() {
+    document.cookie.split(";").forEach(function (item) {
+      var name = item.split("=")[0].trim();
+      if (name === "_ga" || name === "_gid" || name.indexOf("_ga_") === 0) {
+        document.cookie = name + "=; Max-Age=0; path=/";
+        document.cookie = name + "=; Max-Age=0; path=/; domain=" + location.hostname;
+      }
+    });
+  }
+
+  function saveConsent(value) {
+    consent = value === "all" ? "all" : "essential";
+    try { localStorage.setItem(CONSENT_KEY, consent); } catch (err) { /* modo privado */ }
+
+    gtag("consent", "update", {
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      analytics_storage: consent === "all" ? "granted" : "denied"
+    });
+
+    if (consent === "all") loadGA();
+    if (consent === "essential") clearGACookies();
+    hideBanner();
+    track("cookie_consent", { escolha: consent });
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-consent]") : null;
+    if (btn) {
+      e.preventDefault();
+      saveConsent(btn.getAttribute("data-consent"));
+      return;
+    }
+
+    var settings = e.target.closest ? e.target.closest("[data-cookie-settings]") : null;
+    if (settings) {
+      e.preventDefault();
+      showBanner();
+    }
+  });
+
+  if (!consent) window.setTimeout(showBanner, 700);
 
   /* ============================================================
      HORÁRIO DE FUNCIONAMENTO
@@ -274,28 +385,168 @@
 
   /* ============================================================
      FORMULÁRIO -> WHATSAPP
+     Validação no cliente + proteção simples contra spam
+     (honeypot, tempo mínimo de preenchimento e limite de envios).
      ============================================================ */
   var form = document.getElementById("contactForm");
   if (form) {
+    var formStart = Date.now();
+    var RATE_KEY = "ca:form-envios";
+    var statusEl = document.getElementById("formStatus");
+
+    var fields = {
+      nome: form.elements.nome,
+      telefone: form.elements.telefone,
+      mensagem: form.elements.mensagem
+    };
+
+    function digits(v) { return String(v || "").replace(/\D/g, ""); }
+
+    function onlyDigitsPhone(v) {
+      var d = digits(v);
+      if (d.length > 11 && d.slice(0, 2) === "55") d = d.slice(2);
+      return d;
+    }
+
+    function validateNome(v) {
+      var t = v.trim();
+      if (t.length < 3) return "Escreva seu nome (pelo menos 3 letras).";
+      if (!/[A-Za-zÀ-ÿ]/.test(t)) return "O nome precisa ter letras.";
+      return "";
+    }
+
+    function validateTel(v) {
+      var d = onlyDigitsPhone(v);
+      if (!d) return "Informe seu WhatsApp com DDD.";
+      if (d.length < 10 || d.length > 11) return "Use DDD + número, como (11) 91234-5678.";
+      if (!/^[1-9]{2}/.test(d)) return "Confira o DDD: ele não pode começar com zero.";
+      if (!/^[1-9]{2}(9\d{8}|[2-5]\d{7})$/.test(d)) return "Confira o número: precisa de 10 ou 11 dígitos.";
+      return "";
+    }
+
+    function validateMsg(v) {
+      if (v.trim().length < 10) return "Conte um pouco mais (mínimo de 10 caracteres).";
+      return "";
+    }
+
+    var rules = { nome: validateNome, telefone: validateTel, mensagem: validateMsg };
+
+    function setError(name, message) {
+      var input = fields[name];
+      if (!input) return;
+      var field = input.closest(".field");
+      var error = document.getElementById("err-" + input.id);
+      if (field) field.classList.toggle("is-invalid", !!message);
+      input.setAttribute("aria-invalid", message ? "true" : "false");
+      if (error) {
+        error.textContent = message;
+        error.hidden = !message;
+      }
+    }
+
+    function showStatus(message) {
+      if (!statusEl) return;
+      statusEl.textContent = message;
+      statusEl.hidden = !message;
+    }
+
+    // máscara leve de telefone: (11) 91234-5678
+    if (fields.telefone) {
+      fields.telefone.addEventListener("input", function () {
+        var d = digits(this.value).slice(0, 11);
+        if (!d) { this.value = ""; return; }
+        var out = "(" + d.slice(0, 2);
+        var rest = d.slice(2);
+        if (rest.length) {
+          var cut = rest.length > 8 ? 5 : 4;
+          out += ") " + rest.slice(0, cut);
+          if (rest.length > cut) out += "-" + rest.slice(cut);
+        }
+        this.value = out;
+      });
+    }
+
+    Object.keys(fields).forEach(function (name) {
+      var input = fields[name];
+      if (!input) return;
+      input.addEventListener("input", function () {
+        if (input.getAttribute("aria-invalid") === "true") {
+          setError(name, rules[name](input.value));
+        }
+        if (statusEl && !statusEl.hidden) showStatus("");
+      });
+      input.addEventListener("blur", function () {
+        if (input.value.trim() !== "") setError(name, rules[name](input.value));
+      });
+    });
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
 
-      var nome = form.nome.value.trim();
-      var tel = form.telefone.value.trim();
-      var msg = form.mensagem.value.trim();
+      var honeypot = form.elements.site;
+      if (honeypot && honeypot.value.trim() !== "") {
+        track("form_spam_block", { tipo: "honeypot" });
+        return;
+      }
+
+      var invalid = null;
+      var erros = {};
+      Object.keys(fields).forEach(function (name) {
+        var input = fields[name];
+        if (!input) return;
+        var msg = rules[name](input.value);
+        setError(name, msg);
+        if (msg && !invalid) invalid = input;
+        if (msg) erros[name] = msg;
+      });
+
+      if (invalid) {
+        track("form_error", { campos: Object.keys(erros).join(",") });
+        showStatus("Confira os campos destacados para continuar.");
+        invalid.focus();
+        return;
+      }
+
+      // preenchimento rápido demais é comportamento de robô: descarta em silêncio
+      if (Date.now() - formStart < 3000) {
+        track("form_spam_block", { tipo: "tempo" });
+        return;
+      }
+
+      // limite: 3 envios a cada 10 minutos por navegador
+      var agora = Date.now();
+      var envios = [];
+      try { envios = JSON.parse(localStorage.getItem(RATE_KEY) || "[]"); } catch (err) { envios = []; }
+      if (!Array.isArray(envios)) envios = [];
+      envios = envios.filter(function (t) { return typeof t === "number" && agora - t < 600000; });
+      if (envios.length >= 3) {
+        track("form_spam_block", { tipo: "limite" });
+        showStatus("Você já enviou algumas mensagens há pouco. Fale direto no WhatsApp ou ligue para a loja.");
+        return;
+      }
+      envios.push(agora);
+      try { localStorage.setItem(RATE_KEY, JSON.stringify(envios)); } catch (err) { /* modo privado */ }
+
+      var nome = fields.nome.value.trim();
+      var tel = fields.telefone.value.trim();
+      var msg = fields.mensagem.value.trim();
 
       var text =
         "Olá, Center Águia! Meu nome é " + nome + ".\n\n" +
         "WhatsApp: " + tel + "\n\n" +
         "Preciso de: " + msg;
 
-      track("form_whatsapp", { origem: "contato" });
+      track("generate_lead", { origem: "formulario", metodo: "whatsapp" });
 
       window.open(
         WA + "?text=" + encodeURIComponent(text),
         "_blank",
         "noopener"
       );
+
+      showStatus("Abrimos o WhatsApp com sua mensagem pronta. Se a janela não abrir, use o botão de WhatsApp no canto da tela.");
+      form.reset();
+      Object.keys(fields).forEach(function (name) { setError(name, ""); });
     });
   }
 
