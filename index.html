@@ -46,7 +46,7 @@
 <link rel="preload" as="image" type="image/webp" href="images/fachada-760.webp" imagesrcset="images/fachada-600.webp 600w, images/fachada-760.webp 760w, images/fachada-1200.webp 1200w" imagesizes="(max-width: 900px) 100vw, 46vw">
 <link rel="dns-prefetch" href="https://wa.me">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 
 <script type="application/ld+json">
 {
@@ -423,37 +423,8 @@
     </div>
 
     <div class="focus-art">
-      <svg viewBox="0 0 900 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="900" height="780" fill="#16171a"/>
-        <rect width="900" height="780" fill="url(#pGrid)"/>
-        <!-- stacked material wall -->
-        <g>
-          <rect x="40" y="120" width="150" height="560" fill="#232427"/>
-          <rect x="40" y="120" width="150" height="80" fill="#e94b22" opacity=".9"/>
-          <rect x="210" y="60" width="180" height="620" fill="#2e2f34"/>
-          <rect x="210" y="320" width="180" height="10" fill="#111214"/>
-          <rect x="410" y="140" width="130" height="540" fill="#26272b"/>
-          <rect x="560" y="40" width="200" height="640" fill="#34353b"/>
-          <rect x="560" y="40" width="200" height="12" fill="#4a4b52"/>
-          <rect x="780" y="180" width="120" height="500" fill="#212226"/>
-          <g stroke="#4d4e54" stroke-width="1" opacity=".7">
-            <path d="M40 240h150M40 360h150M40 480h150M40 600h150"/>
-            <path d="M560 200h200M560 360h200M560 520h200M560 680h200"/>
-          </g>
-          <g fill="#6a6b70" opacity=".5" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="2">
-            <text x="570" y="230">PORCELANATO</text>
-            <text x="570" y="390">TINTAS</text>
-            <text x="570" y="550">METAIS</text>
-          </g>
-        </g>
-        <rect width="900" height="780" fill="url(#gFade)"/>
-        <rect width="900" height="780" fill="url(#pNoise)" opacity=".4"/>
-        <g font-family="IBM Plex Mono, monospace" fill="#9a9b97" font-size="13" letter-spacing="2.5">
-          <text x="40" y="745">ACERVO / 8 CATEGORIAS</text>
-          <text x="860" y="745" text-anchor="end">FIG. 02</text>
-        </g>
-      </svg>
-      <span class="ph-tag ph-tag--dark">Imagem real — equipe / loja</span>
+      <img class="focus-photo" src="images/equipe.webp" alt="Equipe da Center Águia reunida atrás do balcão da loja" width="1280" height="720" loading="lazy" decoding="async">
+      <span class="ph-tag ph-tag--dark">Equipe · Center Águia</span>
     </div>
 
     <div class="focus-stats">
@@ -477,7 +448,7 @@
       <div class="section-head-grid">
         <h2 class="display display--md">Acabamento<br><span class="dim">de ponta a ponta</span></h2>
         <div class="section-head-side">
-          <p>Porcelanato, tintas, metais, chuveiros, lustres e o básico que a obra pede. São 10 categorias no balcão — as 8 principais estão aqui e o resto a gente resolve no WhatsApp.</p>
+          <p>Porcelanato, tintas, metais, chuveiros, lustres e o básico que a obra pede. As 10 categorias estão aqui, com foto real do que você encontra na loja.</p>
           <a class="btn btn--ink" href="#contato">Falar com um consultor</a>
         </div>
       </div>
@@ -488,12 +459,12 @@
         <div class="card-top"><span class="card-idx">01</span><span class="card-plus">+</span></div>
         <a class="card-link" href="https://wa.me/5511947842033" data-wa="orçamento de materiais básicos (cimento de 5 kg, argamassa, rejunte)" aria-label="Pedir orçamento de materiais básicos no WhatsApp"></a>
         <div class="card-media" data-carousel>
-          <div class="card-slide is-active"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="400" height="240" fill="url(#pBrick)"/>
-            <rect x="246" y="118" width="58" height="20" fill="#e94b22" transform="rotate(-8 275 128)"/>
-            <rect width="400" height="240" fill="url(#gFade)"/>
-          </svg></div>
-          <span class="card-label">Imagem 01</span>
+          <div class="card-slide is-active">
+            <img src="images/categorias/basicos-1.webp" alt="Bisnagas de silicone e espuma expansiva na prateleira da Center Águia" width="750" height="1000" loading="lazy" decoding="async">
+          </div>
+          <div class="card-slide">
+            <img src="images/categorias/basicos-2.webp" alt="Latas de silicone e adesivos de construção na prateleira da loja" width="750" height="1000" loading="lazy" decoding="async">
+          </div>
         </div>
         <div class="card-body">
           <h3>Materiais básicos</h3>
@@ -501,43 +472,33 @@
           <span class="card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
         </div>
       </article>
-
       <article class="card reveal" style="--d:60ms">
         <div class="card-top"><span class="card-idx">02</span><span class="card-plus">+</span></div>
         <a class="card-link" href="https://wa.me/5511947842033" data-wa="orçamento de cimento e argamassa" aria-label="Pedir orçamento de cimento e argamassa no WhatsApp"></a>
         <div class="card-media" data-carousel>
-          <div class="card-slide is-active"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="400" height="240" fill="#1c1d20"/>
-            <rect width="400" height="240" fill="url(#pGrid)" opacity=".8"/>
-            <g stroke="#101113" stroke-width="3">
-              <rect x="70" y="112" width="150" height="74" rx="5" fill="#4a4b51"/>
-              <rect x="120" y="50" width="150" height="66" rx="5" fill="#3b3c42"/>
-            </g>
-            <g stroke="#6c6d73" stroke-width="1.4" fill="none" opacity=".8">
-              <path d="M70 128h150M120 66h150"/>
-            </g>
-            <rect x="196" y="62" width="52" height="8" fill="#e94b22"/>
-            <rect width="400" height="240" fill="url(#gFade)"/>
-          </svg></div>
-          <span class="card-label">Imagem 02</span>
+          <div class="card-slide is-active">
+            <img src="images/categorias/cimento-argamassa.webp" alt="Paletes de sacos de argamassa e cimento no depósito da Center Águia" width="1000" height="878" loading="lazy" decoding="async">
+          </div>
         </div>
         <div class="card-body">
           <h3>Cimento e argamassa</h3>
-          <p>Tipos e marcas certas para alicerce, parede, piso e estrutura.</p>
+          <p>Sacos de cimento e argamassa para assentamento e reparo.</p>
           <span class="card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
         </div>
       </article>
-
       <article class="card reveal" style="--d:120ms">
         <div class="card-top"><span class="card-idx">03</span><span class="card-plus">+</span></div>
         <a class="card-link" href="https://wa.me/5511947842033" data-wa="orçamento de pisos e revestimentos" aria-label="Pedir orçamento de pisos e revestimentos no WhatsApp"></a>
         <div class="card-media" data-carousel>
-          <div class="card-slide is-active"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="400" height="240" fill="url(#pPlank)"/>
-            <rect width="400" height="240" fill="url(#gFade)"/>
-            <circle cx="330" cy="70" r="26" fill="#e94b22" opacity=".85"/>
-          </svg></div>
-          <span class="card-label">Imagem 03</span>
+          <div class="card-slide is-active">
+            <img src="images/categorias/pisos-1.webp" alt="Placa de porcelanato efeito mármore claro exposta na loja" width="562" height="1000" loading="lazy" decoding="async">
+          </div>
+          <div class="card-slide">
+            <img src="images/categorias/pisos-2.webp" alt="Revestimento de grande formato efeito mármore com iluminação de LED" width="562" height="1000" loading="lazy" decoding="async">
+          </div>
+          <div class="card-slide">
+            <img src="images/categorias/pisos-3.webp" alt="Mostruário com revestimentos de diferentes padrões e cores" width="562" height="1000" loading="lazy" decoding="async">
+          </div>
         </div>
         <div class="card-body">
           <h3>Pisos e revestimentos</h3>
@@ -545,18 +506,16 @@
           <span class="card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
         </div>
       </article>
-
       <article class="card reveal" style="--d:180ms">
         <div class="card-top"><span class="card-idx">04</span><span class="card-plus">+</span></div>
         <a class="card-link" href="https://wa.me/5511947842033" data-wa="orçamento de porcelanato" aria-label="Pedir orçamento de porcelanato no WhatsApp"></a>
         <div class="card-media" data-carousel>
-          <div class="card-slide is-active"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="400" height="240" fill="url(#pTile)"/>
-            <rect width="400" height="240" fill="url(#gFadeUp)" opacity=".8"/>
-            <path d="M0 240L400 40v40L60 240z" fill="#fff" opacity=".07"/>
-            <rect width="400" height="240" fill="url(#gFade)"/>
-          </svg></div>
-          <span class="card-label">Imagem 04</span>
+          <div class="card-slide is-active">
+            <img src="images/categorias/porcelanato-1.webp" alt="Seção Delta Porcelanato dentro da Center Águia" width="775" height="1000" loading="lazy" decoding="async">
+          </div>
+          <div class="card-slide">
+            <img src="images/categorias/porcelanato-2.webp" alt="Peças de porcelanato cinza efeito mármore no mostruário" width="642" height="1000" loading="lazy" decoding="async">
+          </div>
         </div>
         <div class="card-body">
           <h3>Porcelanato</h3>
@@ -564,19 +523,16 @@
           <span class="card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
         </div>
       </article>
-
       <article class="card reveal">
         <div class="card-top"><span class="card-idx">05</span><span class="card-plus">+</span></div>
         <a class="card-link" href="https://wa.me/5511947842033" data-wa="orçamento de tintas e acabamentos" aria-label="Pedir orçamento de tintas e acabamentos no WhatsApp"></a>
         <div class="card-media" data-carousel>
-          <div class="card-slide is-active"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="400" height="240" fill="url(#pSwatch)"/>
-            <circle cx="300" cy="130" r="46" fill="#1a1b1e"/>
-            <circle cx="300" cy="130" r="46" fill="none" stroke="#5a5b61" stroke-width="8"/>
-            <circle cx="300" cy="130" r="27" fill="#e94b22"/>
-            <rect width="400" height="240" fill="url(#gFade)"/>
-          </svg></div>
-          <span class="card-label">Imagem 05</span>
+          <div class="card-slide is-active">
+            <img src="images/categorias/tintas-1.webp" alt="Vendedor segurando lata de tinta em frente à prateleira de tintas" width="562" height="1000" loading="lazy" decoding="async">
+          </div>
+          <div class="card-slide">
+            <img src="images/categorias/tintas-2.webp" alt="Prateleira de tintas e complementos na Center Águia" width="562" height="1000" loading="lazy" decoding="async">
+          </div>
         </div>
         <div class="card-body">
           <h3>Tintas e acabamentos</h3>
@@ -584,17 +540,13 @@
           <span class="card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
         </div>
       </article>
-
       <article class="card reveal" style="--d:60ms">
         <div class="card-top"><span class="card-idx">06</span><span class="card-plus">+</span></div>
         <a class="card-link" href="https://wa.me/5511947842033" data-wa="orçamento de ferramentas" aria-label="Pedir orçamento de ferramentas no WhatsApp"></a>
         <div class="card-media" data-carousel>
-          <div class="card-slide is-active"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="400" height="240" fill="url(#pHex)"/>
-            <circle cx="300" cy="180" r="30" fill="#e94b22" opacity=".9"/>
-            <rect width="400" height="240" fill="url(#gFade)"/>
-          </svg></div>
-          <span class="card-label">Imagem 06</span>
+          <div class="card-slide is-active">
+            <img src="images/categorias/ferramentas.webp" alt="Ferramenta Cortag de corte para porcelanato na mão do vendedor" width="750" height="1000" loading="lazy" decoding="async">
+          </div>
         </div>
         <div class="card-body">
           <h3>Ferramentas</h3>
@@ -602,24 +554,13 @@
           <span class="card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
         </div>
       </article>
-
       <article class="card reveal" style="--d:120ms">
         <div class="card-top"><span class="card-idx">07</span><span class="card-plus">+</span></div>
         <a class="card-link" href="https://wa.me/5511947842033" data-wa="orçamento de materiais hidráulicos" aria-label="Pedir orçamento de materiais hidráulicos no WhatsApp"></a>
         <div class="card-media" data-carousel>
-          <div class="card-slide is-active"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="400" height="240" fill="#18191c"/>
-            <g fill="none" stroke-linecap="round">
-              <path d="M-20 60h110a44 44 0 0 1 44 44v160" stroke="#2c2d32" stroke-width="46"/>
-              <path d="M-20 60h110a44 44 0 0 1 44 44v160" stroke="#4b4c53" stroke-width="30"/>
-              <path d="M420 190H320a40 40 0 0 0-40 40v30" stroke="#2c2d32" stroke-width="40"/>
-              <path d="M420 190H320a40 40 0 0 0-40 40v30" stroke="#45464d" stroke-width="26"/>
-            </g>
-            <circle cx="134" cy="104" r="19" fill="#e94b22"/>
-            <circle cx="134" cy="104" r="7" fill="#18191c"/>
-            <rect width="400" height="240" fill="url(#gFade)"/>
-          </svg></div>
-          <span class="card-label">Imagem 07</span>
+          <div class="card-slide is-active">
+            <img src="images/categorias/hidraulica.webp" alt="Tubos e conexões hidráulicas empilhados no depósito" width="1000" height="970" loading="lazy" decoding="async">
+          </div>
         </div>
         <div class="card-body">
           <h3>Materiais hidráulicos</h3>
@@ -627,21 +568,22 @@
           <span class="card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
         </div>
       </article>
-
       <article class="card reveal" style="--d:180ms">
         <div class="card-top"><span class="card-idx">08</span><span class="card-plus">+</span></div>
         <a class="card-link" href="https://wa.me/5511947842033" data-wa="orçamento de metais e louças" aria-label="Pedir orçamento de metais e louças no WhatsApp"></a>
         <div class="card-media" data-carousel>
-          <div class="card-slide is-active"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="400" height="240" fill="#1a1b1e"/>
-            <circle cx="150" cy="78" r="52" fill="none" stroke="url(#chrome)" stroke-width="12"/>
-            <path d="M150 130v26q0 26-26 26H78" fill="none" stroke="url(#chrome)" stroke-width="14" stroke-linecap="round"/>
-            <path d="M150 186v40" fill="none" stroke="url(#chrome)" stroke-width="8" stroke-linecap="round"/>
-            <rect x="292" y="60" width="70" height="120" rx="6" fill="#26272b" stroke="#46474d"/>
-            <rect x="306" y="84" width="42" height="6" fill="#e94b22"/>
-            <rect width="400" height="240" fill="url(#gFade)"/>
-          </svg></div>
-          <span class="card-label">Imagem 08</span>
+          <div class="card-slide is-active">
+            <img src="images/categorias/metais-1.webp" alt="Torneira Lorenzetti em embalagem na mão do vendedor" width="750" height="1000" loading="lazy" decoding="async">
+          </div>
+          <div class="card-slide">
+            <img src="images/categorias/metais-2.webp" alt="Torneiras de banheiro em exposição na loja" width="959" height="1000" loading="lazy" decoding="async">
+          </div>
+          <div class="card-slide">
+            <img src="images/categorias/metais-3.webp" alt="Torneira cromada instalada em cuba de banheiro no mostruário" width="562" height="1000" loading="lazy" decoding="async">
+          </div>
+          <div class="card-slide">
+            <img src="images/categorias/metais-4.webp" alt="Torneira de banheiro em embalagem na prateleira de metais" width="750" height="1000" loading="lazy" decoding="async">
+          </div>
         </div>
         <div class="card-body">
           <h3>Metais e louças</h3>
@@ -649,10 +591,44 @@
           <span class="card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
         </div>
       </article>
+      <article class="card reveal">
+        <div class="card-top"><span class="card-idx">09</span><span class="card-plus">+</span></div>
+        <a class="card-link" href="https://wa.me/5511947842033" data-wa="orçamento de chuveiros" aria-label="Pedir orçamento de chuveiros no WhatsApp"></a>
+        <div class="card-media" data-carousel>
+          <div class="card-slide is-active">
+            <img src="images/categorias/chuveiros.webp" alt="Caixas de chuveiro Lorenzetti na prateleira da loja" width="562" height="1000" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>Chuveiros</h3>
+          <p>Chuveiros elétricos, duchas e acessórios para o banheiro.</p>
+          <span class="card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+        </div>
+      </article>
+      <article class="card reveal" style="--d:60ms">
+        <div class="card-top"><span class="card-idx">10</span><span class="card-plus">+</span></div>
+        <a class="card-link" href="https://wa.me/5511947842033" data-wa="orçamento de lustres" aria-label="Pedir orçamento de lustres no WhatsApp"></a>
+        <div class="card-media" data-carousel>
+          <div class="card-slide is-active">
+            <img src="images/categorias/lustres-1.webp" alt="Lustre redondo dourado pendente no setor de iluminação" width="562" height="1000" loading="lazy" decoding="async">
+          </div>
+          <div class="card-slide">
+            <img src="images/categorias/lustres-2.webp" alt="Pendente cromado moderno em exposição na loja" width="562" height="1000" loading="lazy" decoding="async">
+          </div>
+          <div class="card-slide">
+            <img src="images/categorias/lustres-3.webp" alt="Pendentes de vidro com lâmpadas em exposição" width="562" height="1000" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>Lustres</h3>
+          <p>Lustres, pendentes e luminárias para valorizar cada ambiente.</p>
+          <span class="card-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+        </div>
+      </article>
     </div>
 
     <div class="cats-more">
-      <p><strong>Também no balcão:</strong> chuveiros, lustres e outras linhas de acabamento. Precisa de algo que não está aqui? A gente confirma na hora.</p>
+      <p><strong>Também no balcão:</strong> outras linhas de acabamento e itens sob consulta. Precisa de algo que não está aqui? A gente confirma na hora.</p>
       <a class="link-arrow" href="https://wa.me/5511947842033" data-wa="uma categoria de produto que não está no site">
         Perguntar sobre outras categorias
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
@@ -1175,6 +1151,6 @@
   </svg>
 </a>
 
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>

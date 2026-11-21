@@ -839,10 +839,11 @@
       start();
     }
 
-    media.addEventListener("pointerenter", stop);
-    media.addEventListener("pointerleave", start);
-    media.addEventListener("focusin", stop);
-    media.addEventListener("focusout", start);
+    var hoverZone = media.closest(".card") || media;
+    hoverZone.addEventListener("pointerenter", stop);
+    hoverZone.addEventListener("pointerleave", start);
+    hoverZone.addEventListener("focusin", stop);
+    hoverZone.addEventListener("focusout", start);
 
     var x0 = null;
     media.addEventListener("touchstart", function (e) {
