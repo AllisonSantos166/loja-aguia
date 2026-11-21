@@ -1780,3 +1780,77 @@ html.js .reveal:not(.is-in) { opacity: 0; transform: translateY(18px); }
   .faq-item summary { padding: 18px 0; gap: 16px; }
   .faq-item p { padding: 0 8px 20px 0; font-size: .92rem; }
 }
+
+/* ============================================================
+   CORREÇÕES — MARCAS ARRASTÁVEIS, CARROSSEL E MAPA REAL
+   ============================================================ */
+.marquee { cursor: grab; touch-action: pan-y; overscroll-behavior-x: contain; }
+.marquee.is-dragging { cursor: grabbing; }
+.marquee-track { animation: none; will-change: transform; }
+.m-item { user-select: none; -webkit-user-select: none; }
+
+.brands-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+.brands-hint { opacity: .72; }
+
+.cats-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 32px;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.cats-more p { font-size: .82rem; line-height: 1.6; color: var(--muted); max-width: 62ch; }
+.cats-more strong { color: var(--ink); font-weight: 600; }
+.cats-more .link-arrow { flex: none; }
+
+/* carrossel de fotos dentro dos cards de categoria */
+.card-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .55s var(--ease);
+}
+.card-slide.is-active { opacity: 1; }
+.card-slide svg,
+.card-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-slide img { position: absolute; inset: 0; }
+.card-dots {
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  z-index: 3;
+  display: flex;
+  gap: 2px;
+}
+.card-dot {
+  width: 16px;
+  height: 16px;
+  padding: 5px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .45);
+  background-clip: content-box;
+  cursor: pointer;
+  transition: background .3s, transform .3s;
+}
+.card-dot.is-active { background: var(--accent); background-clip: content-box; transform: scale(1.15); }
+
+/* mapa incorporado */
+.map-panel { background: #e9e7e2; }
+.map-embed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(.18) contrast(1.02);
+}

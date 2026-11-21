@@ -705,6 +705,162 @@
   }
 
   /* ============================================================
+     MARCAS — esteira arrastável
+     Pausa ao passar o mouse e permite puxar para os lados.
+     ============================================================ */
+  (function brandMarquee() {
+    var box = document.getElementById("brandsMarquee");
+    var track = box ? box.querySelector(".marquee-track") : null;
+    if (!box || !track) return;
+
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var offset = 0;
+    var half = 0;
+    var dragging = false;
+    var pointerPaused = false;
+    var lastX = 0;
+    var speed = 0.45;
+
+    function measure() {
+      half = track.scrollWidth / 2;
+      wrap();
+      paint();
+    }
+
+    function wrap() {
+      if (!half) return;
+      offset = ((offset % half) + half) % half;
+    }
+
+    function paint() {
+      track.style.transform = "translate3d(" + (-offset) + "px, 0, 0)";
+    }
+
+    function tick() {
+      if (!dragging && !pointerPaused && !reduce) {
+        offset += speed;
+        wrap();
+        paint();
+      }
+      window.requestAnimationFrame(tick);
+    }
+
+    box.addEventListener("pointerenter", function () { pointerPaused = true; });
+    box.addEventListener("pointerleave", function () { pointerPaused = false; });
+    box.addEventListener("focusin", function () { pointerPaused = true; });
+    box.addEventListener("focusout", function () { pointerPaused = false; });
+
+    box.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      dragging = true;
+      lastX = e.clientX;
+      box.classList.add("is-dragging");
+      if (box.setPointerCapture) {
+        try { box.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      }
+    });
+
+    box.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      offset -= e.clientX - lastX;
+      lastX = e.clientX;
+      wrap();
+      paint();
+    });
+
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      box.classList.remove("is-dragging");
+    }
+    box.addEventListener("pointerup", endDrag);
+    box.addEventListener("pointercancel", endDrag);
+    box.addEventListener("pointerleave", endDrag);
+
+    measure();
+    window.addEventListener("resize", measure);
+    window.requestAnimationFrame(tick);
+  })();
+
+  /* ============================================================
+     CARROSSEL DE FOTOS DAS CATEGORIAS
+     Ativa quando o card tem mais de um .card-slide.
+     ============================================================ */
+  document.querySelectorAll("[data-carousel]").forEach(function (media) {
+    var slides = Array.prototype.slice.call(media.querySelectorAll(".card-slide"));
+    if (slides.length < 2) return;
+
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var index = 0;
+    var timer = null;
+    var dots = document.createElement("div");
+    dots.className = "card-dots";
+
+    var buttons = slides.map(function (_, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "card-dot" + (i === 0 ? " is-active" : "");
+      b.setAttribute("aria-label", "Foto " + (i + 1) + " de " + slides.length);
+      b.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        show(i);
+        restart();
+      });
+      dots.appendChild(b);
+      return b;
+    });
+
+    media.appendChild(dots);
+
+    function show(i) {
+      index = (i + slides.length) % slides.length;
+      slides.forEach(function (slide, n) {
+        slide.classList.toggle("is-active", n === index);
+      });
+      buttons.forEach(function (b, n) {
+        b.classList.toggle("is-active", n === index);
+      });
+    }
+
+    function start() {
+      if (reduce || timer) return;
+      timer = window.setInterval(function () { show(index + 1); }, 5000);
+    }
+
+    function stop() {
+      if (!timer) return;
+      window.clearInterval(timer);
+      timer = null;
+    }
+
+    function restart() {
+      stop();
+      start();
+    }
+
+    media.addEventListener("pointerenter", stop);
+    media.addEventListener("pointerleave", start);
+    media.addEventListener("focusin", stop);
+    media.addEventListener("focusout", start);
+
+    var x0 = null;
+    media.addEventListener("touchstart", function (e) {
+      x0 = e.touches[0].clientX;
+    }, { passive: true });
+    media.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) < 40) return;
+      show(dx < 0 ? index + 1 : index - 1);
+      restart();
+    }, { passive: true });
+
+    start();
+  });
+
+  /* ============================================================
      RODAPÉ
      ============================================================ */
   var yearEl = document.getElementById("year");
