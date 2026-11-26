@@ -16,6 +16,9 @@ const path = require("path");
 const root = path.resolve(__dirname, "..");
 const problems = [];
 
+// caminhos gerados pela hospedagem, não são arquivos do repositório
+const PLATFORM_PATHS = ["/_vercel/"];
+
 function htmlFiles() {
   const list = ["index.html", "404.html"];
   const pages = path.join(root, "pages");
@@ -74,6 +77,7 @@ for (const file of htmlFiles()) {
     }
 
     if (url.startsWith("/")) {
+      if (PLATFORM_PATHS.some((p) => url.startsWith(p))) continue;
       if (!exists(url)) problems.push(file + ": arquivo não encontrado " + url);
       continue;
     }
