@@ -49,6 +49,16 @@ export default {
       return Response.redirect(origin + "/" + url.search, 301);
     }
 
+    const MOVED = {
+      "/privacidade": "/pages/privacidade",
+      "/privacidade.html": "/pages/privacidade",
+      "/termos": "/pages/termos",
+      "/termos.html": "/pages/termos"
+    };
+    if (MOVED[url.pathname]) {
+      return Response.redirect(origin + MOVED[url.pathname] + url.search, 301);
+    }
+
     if (/\.html$/.test(url.pathname)) {
       return Response.redirect(origin + url.pathname.replace(/\.html$/, "") + url.search, 301);
     }
