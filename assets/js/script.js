@@ -784,18 +784,16 @@
 
   /* ============================================================
      MARCAS — esteira arrastável
-     Pausa ao passar o mouse e permite puxar para os lados.
+     Gira sempre (sem pausa no hover) e permite puxar para os lados.
      ============================================================ */
   (function brandMarquee() {
     var box = document.getElementById("brandsMarquee");
     var track = box ? box.querySelector(".marquee-track") : null;
     if (!box || !track) return;
 
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var offset = 0;
     var half = 0;
     var dragging = false;
-    var pointerPaused = false;
     var lastX = 0;
     var speed = 0.45;
 
@@ -815,18 +813,13 @@
     }
 
     function tick() {
-      if (!dragging && !pointerPaused && !reduce && !motionPaused) {
+      if (!dragging && !motionPaused) {
         offset += speed;
         wrap();
         paint();
       }
       window.requestAnimationFrame(tick);
     }
-
-    box.addEventListener("pointerenter", function () { pointerPaused = true; });
-    box.addEventListener("pointerleave", function () { pointerPaused = false; });
-    box.addEventListener("focusin", function () { pointerPaused = true; });
-    box.addEventListener("focusout", function () { pointerPaused = false; });
 
     box.addEventListener("pointerdown", function (e) {
       if (e.pointerType === "mouse" && e.button !== 0) return;
@@ -854,8 +847,6 @@
     box.addEventListener("pointerup", endDrag);
     box.addEventListener("pointercancel", endDrag);
     box.addEventListener("pointerleave", endDrag);
-
-    motionHooks.push(function (paused) { pointerPaused = paused; });
 
     measure();
     window.addEventListener("resize", measure);
@@ -1099,16 +1090,15 @@
     var label = btn ? btn.querySelector("[data-label]") : null;
     if (!btn || !label) return;
 
-    var KEY = "ca:movimento";
+    // a pausa vale só para a visita atual: recarregar a página volta a animar
     var paused = false;
-    try { paused = localStorage.getItem(KEY) === "pausado"; } catch (err) { paused = false; }
 
     function apply(value) {
       paused = value;
+      motionPaused = value;
       motionHooks.forEach(function (fn) { fn(value); });
       btn.setAttribute("aria-pressed", value ? "true" : "false");
       label.textContent = value ? "Retomar movimento" : "Pausar movimento";
-      try { localStorage.setItem(KEY, value ? "pausado" : "ativo"); } catch (err) { /* modo privado */ }
     }
 
     btn.addEventListener("click", function () { apply(!paused); });
