@@ -9,3 +9,4 @@ artifacts/
 
 # pacote de publicação gerado
 /dist/
+deploy/public/

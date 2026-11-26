@@ -6,6 +6,10 @@
 
   var WA = "https://wa.me/5511947842033";
 
+  // carrosséis e esteira de marcas podem ser pausados pelo visitante
+  var motionPaused = false;
+  var motionHooks = [];
+
   /* ============================================================
      GOOGLE ANALYTICS 4 + CONSENTIMENTO
      Cole abaixo o ID da propriedade GA4 (formato G-XXXXXXXXXX).
@@ -383,6 +387,20 @@
     });
   }, true);
 
+  // medição de telefone e de rotas no mapa
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest) return;
+
+    var tel = e.target.closest('a[href^="tel:"]');
+    if (tel) {
+      var box = tel.closest("section");
+      track("phone_click", { origem: box ? (box.id || "secao") : "geral" });
+    }
+
+    var map = e.target.closest('a[href*="google.com/maps"], a[href*="maps.app.goo.gl"]');
+    if (map) track("route_click", { origem: "site" });
+  }, true);
+
   /* ============================================================
      FORMULÁRIO -> WHATSAPP
      Validação no cliente + proteção simples contra spam
@@ -448,6 +466,50 @@
       if (!statusEl) return;
       statusEl.textContent = message;
       statusEl.hidden = !message;
+    }
+
+    // se o WhatsApp não abrir, a mensagem não se perde: e-mail ou cópia
+    function showFallback(text) {
+      var box = document.getElementById("formFallback");
+      if (!box) return;
+
+      var nome = fields.nome ? fields.nome.value.trim() : "";
+      var mail = "mailto:centeraguia1@gmail.com" +
+        "?subject=" + encodeURIComponent("Orçamento pelo site" + (nome ? " — " + nome : "")) +
+        "&body=" + encodeURIComponent(text);
+
+      box.innerHTML = "";
+
+      var copy = document.createElement("button");
+      copy.type = "button";
+      copy.className = "link-btn";
+      copy.textContent = "Copiar mensagem";
+      copy.addEventListener("click", function () {
+        function done() { copy.textContent = "Mensagem copiada"; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { /* segue o e-mail */ });
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); done(); } catch (err) { /* ignore */ }
+          document.body.removeChild(ta);
+        }
+        track("form_copy", { origem: "formulario" });
+      });
+
+      var mailLink = document.createElement("a");
+      mailLink.className = "btn btn--ghost";
+      mailLink.href = mail;
+      mailLink.textContent = "Enviar por e-mail";
+      mailLink.addEventListener("click", function () {
+        track("generate_lead", { origem: "formulario", metodo: "email" });
+      });
+
+      box.appendChild(copy);
+      box.appendChild(mailLink);
+      box.hidden = false;
     }
 
     // máscara leve de telefone: (11) 91234-5678
@@ -544,7 +606,8 @@
         "noopener"
       );
 
-      showStatus("Abrimos o WhatsApp com sua mensagem pronta. Se a janela não abrir, use o botão de WhatsApp no canto da tela.");
+      showStatus("Abrimos o WhatsApp com sua mensagem pronta. Se a janela não abrir, use uma das opções abaixo.");
+      showFallback(text);
       form.reset();
       Object.keys(fields).forEach(function (name) { setError(name, ""); });
     });
@@ -670,6 +733,8 @@
     });
 
     updateCalc();
+
+    try { history.replaceState(null, "", "#calc-" + name); } catch (err) { /* ignore */ }
   }
 
   var tabs = document.querySelectorAll(".calc-tab");
@@ -701,7 +766,20 @@
   });
 
   if (document.getElementById("calcForm") || document.querySelector(".calc-panel")) {
-    selectCalc("piso", false);
+    var incomingHash = location.hash;
+    var hashTab = incomingHash.replace(/^#(?:calc|calculadora)-/, "");
+    var known = ["piso", "tinta", "argamassa"];
+    selectCalc(known.indexOf(hashTab) > -1 ? hashTab : "piso", false);
+
+    // link direto vindo de outro ponto do site: /#calc-tinta, /#calc-argamassa
+    if (/^#(?:calc|calculadora)-/.test(incomingHash)) {
+      var tools = document.getElementById("ferramentas");
+      if (tools) {
+        window.setTimeout(function () {
+          tools.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 120);
+      }
+    }
   }
 
   /* ============================================================
@@ -737,7 +815,7 @@
     }
 
     function tick() {
-      if (!dragging && !pointerPaused && !reduce) {
+      if (!dragging && !pointerPaused && !reduce && !motionPaused) {
         offset += speed;
         wrap();
         paint();
@@ -776,6 +854,8 @@
     box.addEventListener("pointerup", endDrag);
     box.addEventListener("pointercancel", endDrag);
     box.addEventListener("pointerleave", endDrag);
+
+    motionHooks.push(function (paused) { pointerPaused = paused; });
 
     measure();
     window.addEventListener("resize", measure);
@@ -923,7 +1003,252 @@
     }, true);
 
     start();
+    motionHooks.push(function (paused) { if (paused) stop(); else start(); });
   });
+
+  /* ============================================================
+     LIGHTBOX — ampliar a foto do card e passar para o lado
+     ============================================================ */
+  (function photoLightbox() {
+    var dlg = document.getElementById("lightbox");
+    if (!dlg || typeof dlg.showModal !== "function") return;
+
+    var img = document.getElementById("lightboxImg");
+    var cap = document.getElementById("lightboxCap");
+    if (!img || !cap) return;
+
+    var group = [];
+    var index = 0;
+
+    function paint() {
+      var item = group[index];
+      if (!item) return;
+      img.src = item.src;
+      img.alt = item.alt;
+      cap.textContent = item.alt + " · " + (index + 1) + "/" + group.length;
+    }
+
+    function step(dir) {
+      if (!group.length) return;
+      index = (index + dir + group.length) % group.length;
+      paint();
+    }
+
+    function open(list, start) {
+      if (!list.length) return;
+      group = list;
+      index = start || 0;
+      paint();
+      dlg.showModal();
+      document.body.classList.add("is-locked");
+      track("photo_zoom", { fotos: list.length });
+    }
+
+    document.querySelectorAll("[data-carousel]").forEach(function (media) {
+      var thumbs = Array.prototype.slice.call(media.querySelectorAll(".card-slide img"));
+      if (!thumbs.length) return;
+
+      var list = thumbs.map(function (im) {
+        return { src: im.currentSrc || im.src, alt: im.alt || "Foto da Center Águia" };
+      });
+
+      var zoom = document.createElement("button");
+      zoom.type = "button";
+      zoom.className = "card-zoom";
+      zoom.setAttribute("aria-label", "Ampliar fotos em tamanho grande");
+      zoom.innerHTML =
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" ' +
+        'stroke="currentColor" stroke-width="1.7"/><path d="M16 16l4 4M11 8v6M8 11h6" fill="none" ' +
+        'stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+
+      zoom.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        open(list, 0);
+      });
+
+      media.appendChild(zoom);
+    });
+
+    dlg.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest("[data-lb]") : null;
+      if (btn) {
+        var action = btn.getAttribute("data-lb");
+        if (action === "next") step(1);
+        else if (action === "prev") step(-1);
+        else dlg.close();
+        return;
+      }
+      if (e.target === dlg) dlg.close();
+    });
+
+    dlg.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    });
+
+    dlg.addEventListener("close", function () {
+      document.body.classList.remove("is-locked");
+    });
+  })();
+
+  /* ============================================================
+     PAUSAR / RETOMAR MOVIMENTO
+     Controle visível exigido para carrossel automático (WCAG 2.2.2).
+     ============================================================ */
+  (function motionToggle() {
+    var btn = document.getElementById("motionToggle");
+    var label = btn ? btn.querySelector("[data-label]") : null;
+    if (!btn || !label) return;
+
+    var KEY = "ca:movimento";
+    var paused = false;
+    try { paused = localStorage.getItem(KEY) === "pausado"; } catch (err) { paused = false; }
+
+    function apply(value) {
+      paused = value;
+      motionHooks.forEach(function (fn) { fn(value); });
+      btn.setAttribute("aria-pressed", value ? "true" : "false");
+      label.textContent = value ? "Retomar movimento" : "Pausar movimento";
+      try { localStorage.setItem(KEY, value ? "pausado" : "ativo"); } catch (err) { /* modo privado */ }
+    }
+
+    btn.addEventListener("click", function () { apply(!paused); });
+    apply(paused);
+  })();
+
+  /* ============================================================
+     LISTA DE ORÇAMENTO
+     Junta vários itens (das calculadoras e itens livres) e manda
+     tudo em uma mensagem só para o WhatsApp.
+     ============================================================ */
+  (function quoteList() {
+    var panel = document.getElementById("quotePanel");
+    var listEl = document.getElementById("quoteList");
+    var countEl = document.getElementById("quoteCount");
+    var sendEl = document.getElementById("quoteSend");
+    var clearEl = document.getElementById("quoteClear");
+    var formBtn = document.getElementById("quoteForm");
+    var addForm = document.getElementById("quoteAddForm");
+    var addInput = document.getElementById("quoteNew");
+    if (!panel || !listEl) return;
+
+    var KEY = "ca:lista-orcamento";
+    var items = [];
+    try { items = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (err) { items = []; }
+    if (!Array.isArray(items)) items = [];
+    items = items.filter(function (i) { return i && typeof i.text === "string" && i.text; }).slice(0, 30);
+
+    function save() {
+      try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (err) { /* modo privado */ }
+    }
+
+    function plainText() {
+      return items.map(function (i) { return "• " + i.text; }).join("\n");
+    }
+
+    function render() {
+      panel.hidden = items.length === 0;
+      if (countEl) countEl.textContent = String(items.length);
+      listEl.innerHTML = "";
+
+      items.forEach(function (item) {
+        var li = document.createElement("li");
+        var span = document.createElement("span");
+        span.textContent = item.text;
+        var del = document.createElement("button");
+        del.type = "button";
+        del.textContent = "✕";
+        del.setAttribute("aria-label", "Remover item: " + item.text);
+        del.addEventListener("click", function () {
+          items = items.filter(function (i) { return i.id !== item.id; });
+          save();
+          render();
+        });
+        li.appendChild(span);
+        li.appendChild(del);
+        listEl.appendChild(li);
+      });
+
+      if (sendEl) {
+        sendEl.hidden = items.length === 0;
+        sendEl.href = WA + "?text=" + encodeURIComponent(
+          "Olá! Vim pelo site da Center Águia.\n\nMinha lista de materiais:\n" +
+          plainText() + "\n\nPode me passar o orçamento?"
+        );
+      }
+      if (clearEl) clearEl.hidden = items.length === 0;
+      if (formBtn) formBtn.hidden = items.length === 0;
+    }
+
+    function add(text) {
+      var clean = String(text || "").replace(/\s+/g, " ").trim();
+      if (!clean || items.length >= 30) return false;
+      var dup = items.some(function (i) { return i.text.toLowerCase() === clean.toLowerCase(); });
+      if (dup) return false;
+      items.push({
+        id: "i" + Date.now() + Math.random().toString(36).slice(2, 6),
+        text: clean
+      });
+      save();
+      render();
+      return true;
+    }
+
+    document.querySelectorAll("[data-add]").forEach(function (btn) {
+      var original = btn.textContent;
+      btn.addEventListener("click", function () {
+        var tipo = btn.getAttribute("data-add");
+        var result = results[tipo];
+        if (!result) return;
+        add(result.msg.replace(/^Preciso de /, "").replace(/\.$/, ""));
+        track("quote_add", { tipo: tipo });
+        btn.textContent = "Adicionado ✓";
+        window.setTimeout(function () { btn.textContent = original; }, 1800);
+      });
+    });
+
+    if (addForm) {
+      addForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var ok = add(addInput ? addInput.value : "");
+        if (ok) {
+          if (addInput) addInput.value = "";
+          track("quote_add", { tipo: "livre" });
+        } else if (addInput) {
+          addInput.focus();
+        }
+      });
+    }
+
+    if (clearEl) {
+      clearEl.addEventListener("click", function () {
+        items = [];
+        save();
+        render();
+      });
+    }
+
+    if (formBtn) {
+      formBtn.addEventListener("click", function () {
+        var msg = document.getElementById("f-msg");
+        if (!msg) return;
+        msg.value = "Minha lista:\n" + plainText();
+        msg.focus();
+        var contact = document.getElementById("contato");
+        if (contact) contact.scrollIntoView({ behavior: "smooth", block: "start" });
+        track("quote_to_form", { itens: items.length });
+      });
+    }
+
+    if (sendEl) {
+      sendEl.addEventListener("click", function () {
+        track("quote_send", { itens: items.length });
+      });
+    }
+
+    render();
+  })();
 
   /* ============================================================
      RODAPÉ
