@@ -75,7 +75,7 @@
           '<p class="mono" id="cookieTitle">Cookies</p>' +
           '<p id="cookieDesc">Usamos apenas o essencial para o site funcionar e, com o seu aceite, ' +
           'cookies de análise para entender o que é mais útil. Sem publicidade e sem venda de dados. ' +
-          '<a href="/pages/privacidade">Política de privacidade</a>.</p>' +
+          '<a href="/pages/privacidade.html">Política de privacidade</a>.</p>' +
         '</div>' +
         '<div class="cookie-actions">' +
           '<button type="button" class="btn btn--ink" data-consent="all">Aceitar todos</button>' +
@@ -1014,8 +1014,7 @@
     if (!dlg || typeof dlg.showModal !== "function") return;
 
     var img = document.getElementById("lightboxImg");
-    var cap = document.getElementById("lightboxCap");
-    if (!img || !cap) return;
+    if (!img) return;
 
     var group = [];
     var index = 0;
@@ -1025,7 +1024,6 @@
       if (!item) return;
       img.src = item.src;
       img.alt = item.alt;
-      cap.textContent = item.alt + " · " + (index + 1) + "/" + group.length;
     }
 
     function step(dir) {
@@ -1147,6 +1145,25 @@
       return items.map(function (i) { return "• " + i.text; }).join("\n");
     }
 
+    // mensagem do formulário gerada a partir da lista
+    var formLinked = false;
+    var formSnapshot = "";
+
+    function messageForForm() {
+      return items.length ? "Minha lista:\n" + plainText() : "";
+    }
+
+    // se a lista muda depois de ir para o formulário, o texto acompanha
+    // (a não ser que o visitante já tenha editado a mensagem)
+    function syncForm() {
+      var msg = document.getElementById("f-msg");
+      if (!msg || !formLinked) return;
+      if (msg.value !== formSnapshot) { formLinked = false; return; }
+      formSnapshot = messageForForm();
+      msg.value = formSnapshot;
+      if (!formSnapshot) formLinked = false;
+    }
+
     function render() {
       panel.hidden = items.length === 0;
       if (countEl) countEl.textContent = String(items.length);
@@ -1179,6 +1196,7 @@
       }
       if (clearEl) clearEl.hidden = items.length === 0;
       if (formBtn) formBtn.hidden = items.length === 0;
+      syncForm();
     }
 
     function add(text) {
@@ -1234,6 +1252,8 @@
         var msg = document.getElementById("f-msg");
         if (!msg) return;
         msg.value = "Minha lista:\n" + plainText();
+        formLinked = true;
+        formSnapshot = msg.value;
         msg.focus();
         var contact = document.getElementById("contato");
         if (contact) contact.scrollIntoView({ behavior: "smooth", block: "start" });

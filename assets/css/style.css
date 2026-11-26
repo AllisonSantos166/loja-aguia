@@ -2113,16 +2113,9 @@ html.js .reveal:not(.is-in) { opacity: 0; transform: translateY(18px); }
 .lightbox-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 14px;
   padding: 12px 16px;
-}
-.lightbox-cap {
-  font-family: var(--mono);
-  font-size: .58rem;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: rgba(232, 230, 225, .72);
 }
 .lightbox-actions { display: flex; gap: 6px; flex: none; }
 .lightbox-actions button {
